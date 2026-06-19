@@ -1,0 +1,17 @@
+# DDEV override: local-dev Shibboleth/LTI auth simulation.
+# Merged on top of config.yaml by DDEV. Lives under .ddev/ — never deployed to Azure.
+#
+# APP_ENV is the SINGLE gate that activates the auth mock (see .ddev/php/shib_dev_prepend.php).
+# It defaults to "production" everywhere else, so the mock is impossible to trigger off-DDEV.
+#
+# MOCK_* values seed the Shibboleth attributes Apache+mod_shib would normally provide.
+# Change the test user with:  ddev config --web-environment-add="MOCK_MAIL=other@stonybrook.edu"
+# (or edit below, or drop a gitignored .env at the project root — see .env.example).
+web_environment:
+  - APP_ENV=local
+  - MOCK_MAIL=test.student@stonybrook.edu
+  - MOCK_EPPN=test.student@stonybrook.edu
+  - MOCK_CN=test.student
+  - MOCK_SN=Student
+  - MOCK_GIVENNAME=Test
+  - MOCK_NICKNAME=Test
