@@ -1,0 +1,16 @@
+# Local-dev only (DDEV web image). Resolve the app's hardcoded PRODUCTION-absolute
+# asset paths to their in-repo locations so pages work under DDEV.
+#
+# WHY: sourceFiles/index.php hardcodes <script src="/resize/resize.js"> and /bookMaker/icon/*.
+# In production those are real server paths (a sibling /resize/ app, and the repo mounted under
+# /bookMaker/). Locally they 404 — and /resize/resize.js defines resizeWindow(), which the book
+# viewer calls in loadModule(), so the 404 left the page blank with "resizeWindow is not defined".
+#
+# Apache Alias is server/vhost-context only (not allowed in .htaccess), so it goes here in the
+# DDEV image's conf-enabled. This lives ONLY in the DDEV image — no application/deployable file
+# is modified, and production is untouched (it has its own real /resize/ and /bookMaker/).
+RUN printf '%s\n' \
+    '# DDEV local-dev: map production-absolute asset paths to in-repo locations.' \
+    'Alias /resize /var/www/html/viewerFiles/js' \
+    'Alias /bookMaker /var/www/html' \
+    > /etc/apache2/conf-enabled/zz-localdev-aliases.conf

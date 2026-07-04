@@ -1,0 +1,35 @@
+# Keep the production image clean and free of dev/VCS/legacy material.
+
+# Version control & this build's own files
+.git
+.gitignore
+.dockerignore
+Dockerfile
+
+# Local DDEV development environment + dev-auth mock (never deployed)
+.ddev/
+
+# Local env / dev mock identity — production uses Shibboleth/LTI, not these
+.env
+.env.*
+
+# Legacy / dated copies of the engine not used by the running app
+sourceFiles_old/
+**/sourceFiles_Jan_30_2020/
+
+# Logs (e.g. committed PHP_errors.log)
+*.log
+**/*.log
+
+# Repo tooling / docs not needed at runtime
+gitscript
+*.md
+README*
+
+# OS / editor junk (AppleDouble resource forks, Finder metadata, swap files)
+.DS_Store
+**/.DS_Store
+._*
+**/._*
+*.swp
+*.swo

@@ -1,0 +1,8 @@
+# Serve the application entrypoint (index.php) before the static index.html stub.
+#
+# Each book directory ships BOTH the real app (index.php -> sourceFiles/index.php) and a
+# small index.html (<meta http-equiv="refresh" url=.>) fallback. Apache's stock DirectoryIndex
+# lists index.html first, so visiting "/SomeBook/" serves the stub and loops instead of loading
+# the app. This makes index.php win everywhere (the production server already does this; see e.g.
+# BiophysicalAgentsInPhysicalTherapy/.htaccess). Harmless at the repo root, which has no index.php.
+DirectoryIndex index.php index.html

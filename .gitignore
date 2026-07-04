@@ -9,3 +9,12 @@ ehthumbs.db
 Cycle*
 Users
 Thumbs.db
+
+# Local-dev secrets / mock-identity overrides — never commit (see .env.example)
+.env
+.env.local
+
+# PHP error logs are runtime artifacts and an information-disclosure risk in VCS
+PHP_errors.log
+**/PHP_errors.log
+*.log
