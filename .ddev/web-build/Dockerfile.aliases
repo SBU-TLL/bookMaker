@@ -6,11 +6,20 @@
 # /bookMaker/). Locally they 404 — and /resize/resize.js defines resizeWindow(), which the book
 # viewer calls in loadModule(), so the 404 left the page blank with "resizeWindow is not defined".
 #
+# /shib/ is the production login-trigger app (not in this repo): sourceFiles/index.php redirects
+# there with ?shibtarget=<url> when no Shibboleth cn is present. Locally a tiny stub under .ddev
+# forwards into the real /Shibboleth.sso/Login flow (bundled test IdP).
+#
 # Apache Alias is server/vhost-context only (not allowed in .htaccess), so it goes here in the
 # DDEV image's conf-enabled. This lives ONLY in the DDEV image — no application/deployable file
-# is modified, and production is untouched (it has its own real /resize/ and /bookMaker/).
+# is modified, and production is untouched (it has its own real /resize/, /bookMaker/ and /shib/).
 RUN printf '%s\n' \
-    '# DDEV local-dev: map production-absolute asset paths to in-repo locations.' \
-    'Alias /resize /var/www/html/viewerFiles/js' \
-    'Alias /bookMaker /var/www/html' \
+    '# DDEV local-dev: map production-absolute paths to in-repo locations.' \
+    'Alias /resize /var/www/html/www/viewerFiles/js' \
+    'Alias /shib /var/www/html/.ddev/shib/shib-stub' \
+    'Alias /bookMaker /var/www/html/www' \
+    '<Directory /var/www/html/.ddev/shib/shib-stub>' \
+    '    Require all granted' \
+    '    AllowOverride All' \
+    '</Directory>' \
     > /etc/apache2/conf-enabled/zz-localdev-aliases.conf

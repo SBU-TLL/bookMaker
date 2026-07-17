@@ -17,8 +17,6 @@ RewriteRule (.*)$ index.php/$1 [QSA,NC,L]
     php_value error_log PHP_errors.log
 </IfModule>
 
-<IfModule mod_shib>
-    AuthType shibboleth
-    ShibRequestSetting requireSession 1
-    require valid-user
-</IfModule>
+AuthType shibboleth
+ShibRequestSetting requireSession 1
+require valid-user
