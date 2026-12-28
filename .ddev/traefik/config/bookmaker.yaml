@@ -1,0 +1,123 @@
+#ddev-generated
+# If you remove the ddev-generated line above you
+# are responsible for maintaining this file. DDEV will not then
+# update it, for example if you add `additional_hostnames`, etc.
+
+http:
+  routers:
+    bookmaker-web-80-http:
+      entrypoints:
+        - http-80
+      rule: HostRegexp(`^bookmaker\.ddev\.site$`)
+      
+      service: "bookmaker-web-80"
+      tls: false
+      # middlewares:
+      #   - "bookmaker-redirectHttps"
+    bookmaker-web-8025-http:
+      entrypoints:
+        - http-8025
+      rule: HostRegexp(`^bookmaker\.ddev\.site$`)
+      
+      service: "bookmaker-web-8025"
+      tls: false
+      # middlewares:
+      #   - "bookmaker-redirectHttps"
+    bookmaker-xhgui-80-http:
+      entrypoints:
+        - http-8143
+      rule: HostRegexp(`^bookmaker\.ddev\.site$`)
+      
+      service: "bookmaker-xhgui-80"
+      tls: false
+      # middlewares:
+      #   - "bookmaker-redirectHttps"
+    bookmaker-shib-idp-80-http:
+      entrypoints:
+        - http-8998
+      rule: HostRegexp(`^bookmaker\.ddev\.site$`)
+      
+      service: "bookmaker-shib-idp-80"
+      tls: false
+      # middlewares:
+      #   - "bookmaker-redirectHttps"
+    
+    
+    
+    bookmaker-web-80-https:
+      entrypoints:
+        - http-443
+      rule: HostRegexp(`^bookmaker\.ddev\.site$`)
+      
+      service: "bookmaker-web-80"
+      
+      tls: true
+      
+    bookmaker-web-8025-https:
+      entrypoints:
+        - http-8026
+      rule: HostRegexp(`^bookmaker\.ddev\.site$`)
+      
+      service: "bookmaker-web-8025"
+      
+      tls: true
+      
+    
+    bookmaker-xhgui-80-https:
+      entrypoints:
+        - http-8142
+      rule: HostRegexp(`^bookmaker\.ddev\.site$`)
+      
+      service: "bookmaker-xhgui-80"
+      
+      tls: true
+      
+    
+    bookmaker-shib-idp-80-https:
+      entrypoints:
+        - http-8999
+      rule: HostRegexp(`^bookmaker\.ddev\.site$`)
+      
+      service: "bookmaker-shib-idp-80"
+      
+      tls: true
+      
+    
+
+  middlewares:
+    bookmaker-redirectHttps:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  services:
+    bookmaker-web-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-bookmaker-web:80
+        
+    bookmaker-web-8025:
+      loadbalancer:
+        servers:
+          - url: http://ddev-bookmaker-web:8025
+        
+    
+    
+    bookmaker-xhgui-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-bookmaker-xhgui:80
+        
+    
+    bookmaker-shib-idp-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-bookmaker-shib-idp:80
+        
+    
+    
+
+tls:
+  certificates:
+    - certFile: /mnt/ddev-global-cache/traefik/certs/bookmaker.crt
+      keyFile: /mnt/ddev-global-cache/traefik/certs/bookmaker.key
