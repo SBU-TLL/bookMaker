@@ -23,7 +23,7 @@ return [
         'admin' => true,
     ],
 
-    'trusted.url.domains' => [$spHost, $spHost . ':8999', $spHost . ':8998'],
+    'trusted.url.domains' => [$spHost, $spHost . ':8997', $spHost . ':8998'],
 
     // TLS terminates at the DDEV router; cookies are seen over https by the browser.
     'session.cookie.secure' => true,

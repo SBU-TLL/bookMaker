@@ -1,4 +1,4 @@
-name: bookmaker-ddev
+name: bookmaker-oel7
 type: php
 docroot: "www"
 php_version: "7.4"

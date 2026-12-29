@@ -1,0 +1,17 @@
+# Local-dev only (DDEV web image). Lets the server's .htaccess files run unmodified under DDEV.
+#
+# 1. Production runs PHP as an Apache module, so its .htaccess files use php_flag/php_value.
+#    DDEV runs PHP through FPM, where Apache doesn't know those directives and returns a 500
+#    ("Invalid command 'php_flag'"). Nonfatal=Unknown makes Apache log and skip them instead.
+#    The skipped settings do not apply locally; put PHP settings in .ddev/php/dev.ini.
+# 2. Book directories hold both index.php (the app) and an index.html stub that refreshes to ".".
+#    index.php must win, otherwise the stub reloads forever.
+#
+# The trailing /* matters: DDEV's vhost has its own <Directory /var/www/html/www/> with a plain
+# "AllowOverride All", which overrides a block for that same path. One level deeper wins.
+RUN printf '%s\n' \
+    '<Directory /var/www/html/www/*>' \
+    '    AllowOverride All Nonfatal=Unknown' \
+    '    DirectoryIndex index.php index.html' \
+    '</Directory>' \
+    > /etc/apache2/conf-enabled/zz-localdev-htaccess.conf
