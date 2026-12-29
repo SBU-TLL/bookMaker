@@ -1,0 +1,3 @@
+# Book folders hold both index.php (the app) and an index.html that only reloads the folder.
+# index.php must win, otherwise the page reloads forever.
+DirectoryIndex index.php index.html

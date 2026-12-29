@@ -19,7 +19,7 @@ var questionsNotAnswered = [];
 var answerCount;
 var scenarios = []; // ANSWER KEY
 $.ajax({
-  url: "//apps.tlt.stonybrook.edu/gproxy/?id=1yD87mRygdWsJJ7e-SwUk0SsQJVA4LXg83VfNJXjSnow&gid=342172509"
+  url: "../../../../../../gproxy/?id=1yD87mRygdWsJJ7e-SwUk0SsQJVA4LXg83VfNJXjSnow&gid=342172509"
 }).done(function(data) {
 
   var quizInfo = $.csv.toArrays(data);
