@@ -9,3 +9,6 @@ ehthumbs.db
 Cycle*
 Users
 Thumbs.db
+.env
+*:Zone.Identifier
+www/gproxy/data/*.txt

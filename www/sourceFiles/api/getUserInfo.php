@@ -1,23 +1,23 @@
-<?
+<?php
 
 function getUser(){
 global $path;
-    session_start();
+    if (session_status() !== PHP_SESSION_ACTIVE) session_start();
     $userInfo = array();
-    $userInfo["firstName"] = $_SESSION['nickname'] ?? $_SERVER['nickname'];
-    $userInfo["sn"] = $_SESSION['sn'] ?? $_SERVER['sn'];
-    $userInfo["cn"] = $_SESSION['cn'] ?? $_SERVER['cn'];
-    $userInfo["mail"] = $_SESSION['mail'] ?? $_SERVER['mail'];
+    $userInfo["firstName"] = $_SESSION['nickname'] ?? $_SERVER['nickname'] ?? "";
+    $userInfo["sn"] = $_SESSION['sn'] ?? $_SERVER['sn'] ?? "";
+    $userInfo["cn"] = $_SESSION['cn'] ?? $_SERVER['cn'] ?? "";
+    $userInfo["mail"] = $_SESSION['mail'] ?? $_SERVER['mail'] ?? "";
 
     print_r(json_encode($userInfo));
 
 }
 
 function getVQGrade($VQ,$VQNum,$netIdJS){
-  session_start();
+  if (session_status() !== PHP_SESSION_ACTIVE) session_start();
   global $path;
   global $permissions;
-   $netId= $_SESSION["mail"] ?? $_SERVER["mail"];
+   $netId= $_SESSION["mail"] ?? $_SERVER["mail"] ?? "";
   if($_SERVER["mail"]==$netIdJS || $permissions["admin"]){
     $vqUsersPath = "/home1/tltsecure/apache2/htdocs/vq/users/";
     $vqUserDataPath = $vqUsersPath.$VQ."/".$VQNum."/data/".$netId;

@@ -6,7 +6,7 @@
     <title>Book Maker</title>
    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> 
    <script src="sourceFiles/js/checkMenu.js"></script>
-    <script src="/resize/resize.js"></script>
+    <script src="../../resize/resize.js"></script>
     <script src="sourceFiles/js/progress.js"></script>
     <script src="sourceFiles/js/script.js"></script>
     <script src="sourceFiles/js/colorPicker.js"></script>
@@ -14,20 +14,20 @@
     <link rel="stylesheet" href="localData/GeneralFiles/styleCustom.css">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <link rel="apple-touch-icon" sizes="180x180" href="/bookMaker/icon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/bookMaker/icon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/bookMaker/icon/favicon-16x16.png">
-    <link rel="manifest" href="/bookMaker/icon/manifest.json">
-    <link rel="mask-icon" href="/bookMaker/icon/safari-pinned-tab.svg" color="#5bbad5">
-    <link rel="shortcut icon" href="/bookMaker/icon/favicon.ico">
-    <meta name="msapplication-config" content="/bookMaker/icon/browserconfig.xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../icon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../icon/favicon-16x16.png">
+    <link rel="manifest" href="../../icon/manifest.json">
+    <link rel="mask-icon" href="../../icon/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../icon/favicon.ico">
+    <meta name="msapplication-config" content="../../icon/browserconfig.xml">
     <meta name="theme-color" content="#ffffff">
 <?php
 print"<script>var ses;</script>";
 if(array_key_exists("lis_person_name_given", $_POST)){
 $JSON_POST=json_encode($_POST);
 print <<<EOT
- <script src="/LTI/js/grading.js"></script>
+ <script src="../../LTI/js/grading.js"></script>
 <script>
 ses=$JSON_POST;
 </script>
