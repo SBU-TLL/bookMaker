@@ -1,11 +1,19 @@
 <?php
 session_start();
 
-// Relative path from this page's URL to the bookMaker folder. This file is symlinked into books at
-// different depths, so walk up from the requested script instead of hardcoding "../".
+// Relative path from this page's URL to the bookMaker folder. Books sit at different depths and may be
+// symlinks (e.g. "Cycle 1.1" -> a project in Users), so shorten the requested path with dirname().
+// Testing "$bookDir/../resize" would follow the symlink and count levels from the wrong folder.
 $root = '../';
-for ($i = 0; $i < 6 && !is_file(dirname($_SERVER['SCRIPT_FILENAME']) . "/{$root}resize/resize.js"); $i++) {
-        $root .= '../';
+$up = '../';
+$dir = dirname($_SERVER['SCRIPT_FILENAME'], 2);
+while ($dir !== dirname($dir)) {
+        if (is_file("$dir/resize/resize.js")) {
+                $root = $up;
+                break;
+        }
+        $dir = dirname($dir);
+        $up .= '../';
 }
 
 $isLTI = array_key_exists("lis_person_name_given", $_POST);
