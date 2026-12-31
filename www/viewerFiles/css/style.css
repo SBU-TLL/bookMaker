@@ -5,7 +5,7 @@
 
     @font-face {
       font-family: "BodoniSvtyTwoSCITCTT-Book";
-      src: url('viewerFiles/font/font.ttf');
+      src: url('../font/font.ttf');
     }
 
 @font-face {
